@@ -4,7 +4,7 @@
 
 # UE5 AAA skills for Claude
 
-**Eight skills that teach Claude Code to build game worlds, characters and models<br>with Unreal Engine 5 and Blender, and to keep them running fast.**
+**Eight skills that teach Claude Code to build game worlds, characters and models with Unreal Engine 5 and Blender, and to keep them running fast.**
 
 ![Unreal Engine 5.9](https://img.shields.io/badge/Unreal_Engine-5.9-264f45?logo=unrealengine&logoColor=white)
 ![Blender 5.2](https://img.shields.io/badge/Blender-5.2-e87d0d?logo=blender&logoColor=white)
