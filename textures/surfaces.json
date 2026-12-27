@@ -1,0 +1,225 @@
+{
+ "Slate": {
+  "use": "Dark split stone without joints; put it on real blocks",
+  "size_m": 1.6,
+  "height_mm": 3.4,
+  "mean_linear": [
+   0.097,
+   0.112,
+   0.122
+  ],
+  "metal": false,
+  "pattern": false,
+  "rough": [
+   0.799,
+   0.055
+  ]
+ },
+ "Concrete_Cast": {
+  "use": "Formwork wall with seams and tie holes",
+  "size_m": 3.0,
+  "height_mm": 17.4,
+  "mean_linear": [
+   0.287,
+   0.28,
+   0.262
+  ],
+  "metal": false,
+  "pattern": true,
+  "rough": [
+   0.808,
+   0.024
+  ]
+ },
+ "Brick_Red": {
+  "use": "Running bond, 225 x 75 mm",
+  "size_m": 2.25,
+  "height_mm": 10.8,
+  "mean_linear": [
+   0.205,
+   0.105,
+   0.079
+  ],
+  "metal": false,
+  "pattern": true,
+  "rough": [
+   0.864,
+   0.045
+  ]
+ },
+ "Pavers": {
+  "use": "Granite paving, 400 x 300 mm",
+  "size_m": 2.4,
+  "height_mm": 13.5,
+  "mean_linear": [
+   0.194,
+   0.19,
+   0.179
+  ],
+  "metal": false,
+  "pattern": true,
+  "rough": [
+   0.767,
+   0.045
+  ]
+ },
+ "Metal_Painted": {
+  "use": "Chipped paint over steel",
+  "size_m": 2.0,
+  "height_mm": 1.7,
+  "mean_linear": [
+   0.074,
+   0.116,
+   0.104
+  ],
+  "metal": false,
+  "pattern": false,
+  "rough": [
+   0.519,
+   0.089
+  ]
+ },
+ "Metal_Rusted": {
+  "use": "Fully rusted",
+  "size_m": 2.0,
+  "height_mm": 4.7,
+  "mean_linear": [
+   0.132,
+   0.053,
+   0.019
+  ],
+  "metal": false,
+  "pattern": false,
+  "rough": [
+   0.855,
+   0.046
+  ]
+ },
+ "Tread_Plate": {
+  "use": "Anti-slip floor plate",
+  "size_m": 1.2,
+  "height_mm": 2.9,
+  "mean_linear": [
+   0.205,
+   0.198,
+   0.191
+  ],
+  "metal": true,
+  "pattern": true,
+  "rough": [
+   0.633,
+   0.147
+  ]
+ },
+ "Plaster_Brick": {
+  "use": "Old plaster, brick showing through",
+  "size_m": 2.25,
+  "height_mm": 24.1,
+  "mean_linear": [
+   0.411,
+   0.365,
+   0.307
+  ],
+  "metal": false,
+  "pattern": true,
+  "rough": [
+   0.88,
+   0.017
+  ]
+ },
+ "Rock_Rough": {
+  "use": "Rock 030",
+  "size_m": 3.0,
+  "size_known": false,
+  "aspect": 1.0,
+  "mean_linear": [
+   0.08,
+   0.074,
+   0.061
+  ],
+  "metal": false,
+  "source": "https://ambientcg.com/a/Rock030",
+  "licence": "CC0 1.0",
+  "pattern": false,
+  "rough": [
+   0.695,
+   0.055
+  ]
+ },
+ "Ground_Moss": {
+  "use": "Ground 037",
+  "size_m": 2.1,
+  "size_known": true,
+  "aspect": 1.0,
+  "mean_linear": [
+   0.317,
+   0.292,
+   0.099
+  ],
+  "metal": false,
+  "source": "https://ambientcg.com/a/Ground037",
+  "licence": "CC0 1.0",
+  "pattern": false,
+  "rough": [
+   0.465,
+   0.036
+  ]
+ },
+ "Soil_Dry": {
+  "use": "Ground 103",
+  "size_m": 2.0,
+  "size_known": false,
+  "aspect": 1.0,
+  "mean_linear": [
+   0.199,
+   0.141,
+   0.083
+  ],
+  "metal": false,
+  "source": "https://ambientcg.com/a/Ground103",
+  "licence": "CC0 1.0",
+  "pattern": false,
+  "rough": [
+   0.662,
+   0.058
+  ]
+ },
+ "Bark_Pine": {
+  "use": "Bark 014",
+  "size_m": 1.2,
+  "size_known": true,
+  "aspect": 1.0,
+  "mean_linear": [
+   0.194,
+   0.135,
+   0.082
+  ],
+  "metal": false,
+  "source": "https://ambientcg.com/a/Bark014",
+  "licence": "CC0 1.0",
+  "pattern": false,
+  "rough": [
+   0.621,
+   0.069
+  ]
+ },
+ "Planks_Old": {
+  "use": "Planks 023 A",
+  "size_m": 2.0,
+  "size_known": false,
+  "aspect": 1.0,
+  "mean_linear": [
+   0.101,
+   0.079,
+   0.061
+  ],
+  "metal": true,
+  "source": "https://ambientcg.com/a/Planks023A",
+  "licence": "CC0 1.0",
+  "pattern": false,
+  "rough": [
+   0.851,
+   0.014
+  ]
+ }
+}
