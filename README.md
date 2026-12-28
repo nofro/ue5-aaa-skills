@@ -110,4 +110,8 @@ A slower card needs more time. Measure on the weakest one you want to support; `
 - The sample characters use Epic's mannequin and MetaHuman bodies. Those models are not included; the scripts build the character inside your own Unreal project.
 - NVIDIA's DLSS plugin is not included.
 
+## License
+
+[MIT](LICENSE) for the skills, scripts, samples and generated textures. The five ambientCG scans listed above stay CC0. Epic's characters shown in the screenshots belong to Epic Games.
+
 This is a fan-made project, made with Claude. It isn't connected to Epic Games, NVIDIA, the Blender Foundation or Anthropic.
