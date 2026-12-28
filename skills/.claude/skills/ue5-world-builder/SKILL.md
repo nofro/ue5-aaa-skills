@@ -7,6 +7,10 @@ description: Turn reference images, a described mood or a favourite game's look 
 
 A strong game world is a small number of decisions repeated without exceptions. Write the decisions down in one **style file**, build everything against it, and measure the frame rate at every stage so that beauty never has to be taken out later.
 
+## Ask first
+
+For a new world: which place, which mood and time of day (offer directions if there are no pictures), what must be kept, and whether textures may be downloaded. Read `GameBrief.md` and the project before asking, skip what they answer, and ask the rest in one round with ready choices (`ue5-game-brief` explains how). Small or exact requests need no questions.
+
 ## Workflow
 
 1. **Read the references** into a style sheet: [references/style-from-images.md](references/style-from-images.md). Take the palette, light, shape rules and density. Make new designs with them. Don't copy another game's maps, logos, vehicles or characters, and tell the user that this is the approach.
@@ -18,8 +22,9 @@ A strong game world is a small number of decisions repeated without exceptions. 
 7. **Kit.** List the pieces the map needs, 20 to 40 for most maps. Build them with `ue5-hero-modeling`.
 8. **Dress the map** in the order below, then light it.
 9. **Measure** from the worst cameras with `ue5-render-optimizer`. Over budget means fix it now.
+10. **Polish** with `ue5-polish-pass` once the whole map stands.
 
-`examples/example_kit.py` (32 pieces, about 10 s per half) and `examples/example_level.py` (dressing, light, cameras) are a complete worked example. For interiors there are `examples/pump_room_kit.py` (14 pieces) and `examples/pump_room_level.py`. Read the one that is closer before writing your own.
+`examples/example_kit.py` (32 pieces, about 10 s per half) and `examples/example_level.py` (dressing, light, cameras) are a complete worked example. For interiors there are `examples/pump_room_kit.py` (14 pieces) and `examples/pump_room_level.py`. Read the one that is closer before writing your own. When a script clears a level before rebuilding it, volumes count as `unreal.Brush` too: compare with `type(a)`, not `isinstance`, or old post process volumes pile up unseen.
 
 ## Materials and the style file
 
@@ -34,7 +39,7 @@ M["assign"](unreal.load_asset("/Game/Art/SM_Wall_A"), "/Game/Materials")     # M
 
 Those seven are enough for painted metal and distant things. For stone, ground, brick and bark near the player, use `ue5-textures`: it finds or makes a fitting texture and gives it to a role with `skin()`.
 
-There are two master materials: `M_Kit` for everything solid and `M_Foliage` for leaves and grass. Each role gets one instance. To restyle a world, call `make_instances` with another style file: every asset changes at once, no model is touched, and the cost stays the same. The styles `scifi_industrial` and `desert_outpost` prove it on the same level; `plant_room` is for interiors, `old_town` for a European town with real textures.
+There are two master materials: `M_Kit` for everything solid and `M_Foliage` for leaves and grass. Each role gets one instance. To restyle a world, call `make_instances` with another style file: every asset changes at once, no model is touched, and the cost stays the same. The four styles in `assets/` are examples, not the choice on offer: `scifi_industrial` and `desert_outpost` (the same level twice), `plant_room` (interior), `old_town` (European town with real textures). For anything else, from a jungle temple to a snow base or a clean office, copy the nearest and change paints, plants and light; [references/style-from-images.md](references/style-from-images.md) has starting values.
 
 If a role is missing, add it to every style file of the project. Add a parameter to a master only when no instance can do the job, because each one is paid for on every pixel.
 
@@ -42,7 +47,7 @@ If a role is missing, add it to every style file of the project. Add a parameter
 
 1. **Skyline:** one huge landmark, 5 to 20 times as tall as a house, pale in the haze. It gives scale and direction.
 2. **Middle:** the large structure players fight around, cliffs, tree line.
-3. **Play space:** ground, path, cover, buildings.
+3. **Play space:** ground, path, cover, buildings. In a shooter, keep walls behind fighting spots calm, so that people stand out from them.
 4. **Overhead:** cables, beams, cranes. They frame the picture and link the parts, and cost almost nothing.
 5. **Clusters:** crates by doors, pipes on walls, rubble at the foot of things. Leave the running lines clear.
 6. **Plants** last, thick at the edges and thin on paths. For a forest, read [references/foliage.md](references/foliage.md).

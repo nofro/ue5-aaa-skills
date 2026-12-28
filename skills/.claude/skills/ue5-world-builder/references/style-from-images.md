@@ -20,14 +20,26 @@ Then write three "always" and three "never" rules. They keep map ten in the same
 
 ## 2. Two worked examples
 
-**Worn industrial science fiction in nature** (`style_scifi_industrial.json`): the family that Titanfall 2's outdoor maps belong to, among others.
+**Worn industrial science fiction in nature** (`style_scifi_industrial.json`):
 - Huge simple hulls and ribs, broken into plates of uneven size. Small detail only in bands: at the foot, along seams, around doors.
 - Grey-blue machines, rust red bands, one safety orange. Warm lamps against cool mist.
 - Nature is taking the place back: tall grass, pines, one tree in an unexpected colour.
 - Cables and cranes cross the sky. A broken giant stands in the haze.
-- Long flat walls facing each other, so fast movement has something to use.
+- Only if the game has wall-running: long flat walls facing each other, kept clear.
 
 **Sun-bleached desert outpost** (`style_desert_outpost.json`): the same meshes with sand and cream paint, a teal accent, a low warm sun and dust. Compare the two files to see which numbers carry a mood: `light`, the paint tints, `Ground`, `Rock` and the plants. Everything else hardly changed.
+
+**Directions for other places.** Not built here, so treat them as first guesses to correct against references:
+
+| Place | Main, second, accent | Light and air | Shapes and detail | Surfaces to look for |
+|---|---|---|---|---|
+| Modern city, street | grey concrete, brick, one sign colour | Overcast, or low sun down the street; light haze | Straight, repeated windows, clutter at ground floor | asphalt, concrete, brick, painted metal |
+| Military base, compound | sand or olive, grey, warning yellow | High hard sun, dust | Low blocks, walls, containers, sandbags | plaster, gravel, corrugated metal |
+| Jungle temple, ruins | grey-green stone, dark earth, flower red | Sun shafts through leaves, humid haze | Heavy stepped blocks, broken corners, roots | mossy stone, soil, bark |
+| Snow, arctic | blue-white, dark rock, orange | Low pale sun, blue shadows, thick far haze | Soft drifts against hard buildings | snow, ice, rock, painted metal |
+| Clean near future, office | white, light wood, one brand colour | Large soft lights, little haze | Thin edges, big calm surfaces, detail at joints | plaster, wood, brushed metal, carpet |
+| Horror interior | sick green or brown, dirty white | Few weak lamps, black corners | Ordinary rooms with something wrong | stained plaster, tiles, old wood |
+| Bright stylised | three strong flat colours | Clear sun, coloured shadows | Big rounded shapes, few details, thick edges | plain colour, painted wood |
 
 ## 3. Fill in the file
 

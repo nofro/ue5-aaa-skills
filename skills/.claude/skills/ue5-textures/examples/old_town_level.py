@@ -13,7 +13,7 @@ D = dict(CAM="hero", MOOD="golden", VOL=1, HALF=2.35, LAMP=4200.0, SPILL=2600.0)
 LES = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem); EAS = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 if unreal.EditorAssetLibrary.does_asset_exist(LEVEL):
     if not LES.load_level(LEVEL): raise RuntimeError("could not open " + LEVEL)
-    EAS.destroy_actors([a for a in EAS.get_all_level_actors() if not isinstance(a, (unreal.WorldSettings, unreal.Brush))])
+    EAS.destroy_actors([a for a in EAS.get_all_level_actors() if type(a) not in (unreal.WorldSettings, unreal.Brush)])      # volumes are brushes too and must go
 else: LES.new_level(LEVEL)
 def V(x, y, z): return unreal.Vector(x * 100, -y * 100, z * 100)
 def put(n, x, y, z=0, yaw=0, s=1):

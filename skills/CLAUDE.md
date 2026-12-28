@@ -1,7 +1,8 @@
 # Unreal Engine 5 + Blender game
 
 <!-- Fill this in. Claude plans budgets and art choices from it. -->
-- **Game:** (one line: genre, camera, setting)
+- **Game:** (one line: type, camera, setting)
+- **Movement:** (what the player can really do: walk, sprint, climb, ... Maps are built for these moves only)
 - **Look:** (reference games, films or images) - style file: (path)
 - **Target:** (for example 1440p, 60 FPS on an RTX 3060; 120 FPS on an RTX 5080)
 - **Platform:** Windows PC only. No settings, budgets or assets for other platforms
@@ -13,6 +14,7 @@
 
 | Task | Skill |
 |---|---|
+| Ask what is still open before building anything new | `ue5-game-brief` |
 | Plan, measure or greybox a map | `ue5-map-layout` |
 | Build a world or restyle one from references | `ue5-world-builder` |
 | Model machines, buildings, props, rocks, plants | `ue5-hero-modeling` |
@@ -22,6 +24,7 @@
 | Clean, bake, rig, export or import an asset | `ue5-blender-pipeline` |
 | Materials, level art, lighting, mood | `ue5-aaa-lookdev` |
 | Frame rate, stutter, console variables, DLSS | `ue5-render-optimizer` |
+| Final pass: find and fix what looks or feels unfinished | `ue5-polish-pass` |
 
 A new map goes through them roughly in that order. A small fix needs only one.
 
@@ -52,6 +55,8 @@ Both count, and neither is finished without the other. The frame budget is 1000 
 
 ## Rules
 
+- **Ask first.** Before making, redesigning or restyling something, read `GameBrief.md` and the project, then ask the three or four questions that are still open, in one round, with ready choices (`ue5-game-brief`). Not for small or exact requests, or when the user says to just do it.
+- **Build for this game.** Special moves (wall-run, slide, grapple, double jump, vehicles) shape a map only if this game's player has them. Examples and reference pictures from other games don't count.
 - 1 Blender unit = 1 m = 100 Unreal units. Player eye height is about 160 cm.
 - Look at what the user already owns before making or downloading anything. Ask before installing.
 - Look before changing: read the current actors, values and settings first.

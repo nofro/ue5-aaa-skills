@@ -7,9 +7,13 @@ description: Make Unreal Engine 5 scenes look like a finished AAA game - art dir
 
 High-end scenes look good because every part agrees: scale, material values, light and detail all tell the same story. More polygons and more effects rarely fix a weak scene. Work from big to small, because composition and light decide most of what the player sees, and look at a screenshot after each pass.
 
+## Ask first
+
+For a new look: which direction (offer two or three moods if there are no pictures), what must stay, and how far to go: light only, light and materials, or new pieces too. Read `GameBrief.md` and the project before asking, skip what they answer, and ask the rest in one round with ready choices (`ue5-game-brief` explains how). Small or exact requests need no questions.
+
 ## Start here
 
-1. **Agree on a target.** Ask for two or three reference images, or propose a direction: place, time of day, mood, and one focal point. "AAA" isn't a direction. *Alien: Isolation* and *Horizon* share almost no choices.
+1. **Agree on a target.** Use the user's reference images, or propose a direction: place, time of day, mood, and one focal point. "AAA" isn't a direction. *Alien: Isolation* and *Horizon* share almost no choices.
 2. **Look at what exists.** List the lights, sky, fog, post process volumes and master materials. Change what is there instead of adding a second sun or volume.
 3. **Fix the cameras.** Pick 3-5 player-height views (about 160 cm) and reuse them for every screenshot. Place them as Camera Actors, so that the same view works in the editor and in game.
    - While working: `SceneCaptureToolset.CaptureEditorViewport` takes a camera position and is quick. Editor icons can show in it. Take two or three in a row and keep the last, so that Lumen has settled.
@@ -50,6 +54,9 @@ Relight with real materials in place, then grade gently. If a scene only works w
 
 ### 7. Performance
 Hand over to `ue5-render-optimizer`. Do this after each large pass too, not only at the end.
+
+### 8. Polish
+When everything is in place, `ue5-polish-pass` finds and fixes the small faults that remain.
 
 ## Critique
 

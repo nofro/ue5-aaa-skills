@@ -7,6 +7,10 @@ description: Model detailed, AAA-looking 3D assets in Blender with Python - mach
 
 Cheap-looking models nearly always fail the same way: the big shape is a plain box, detail is spread evenly, and edges are razor sharp. The scripts here take care of edges, UVs and wear masks, so spend your effort on shape and on where the detail goes.
 
+## Ask first
+
+For a new model: what it is for in the game, how close players get, its style and age, and single piece or set. Read `GameBrief.md` and the project before asking, skip what they answer, and ask the rest in one round with ready choices (`ue5-game-brief` explains how). Small or exact requests need no questions.
+
 ## Workflow
 
 1. **Collect the need.** What it is, its real size, how close the camera gets, and the style file in use (`ue5-world-builder`). Look at reference pictures if there are any. Take proportions, materials and construction logic from them; don't copy another game's design.
@@ -56,7 +60,7 @@ Every mesh carries a vertex colour called `Masks`: red = edges that chip, green 
 
 ## What makes it look real
 
-- **Bevels on everything.** The highlight on an edge is what the eye reads as "solid". 1 to 2 cm on machines, 2 to 4 mm on hand-held things.
+- **Bevels on everything.** The highlight on an edge is what the eye reads as "solid". 1 to 2 cm on machines, 2 to 4 mm on hand-held things, 0.5 to 1.5 mm on a weapon in first person.
 - **Real sizes.** Door 2.1 m, step 17 cm, railing 1.05 m, bolt 2 to 4 cm. Compare with the 1.8 m person in the review sheet.
 - **Thickness.** Show the edge of plates, doors and window frames.
 - **No blank face over about 2 x 2 m** unless it is a deliberate rest for the eye.

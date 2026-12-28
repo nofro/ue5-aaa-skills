@@ -1,11 +1,15 @@
 ---
 name: ue5-character-builder
-description: Design and build game characters for Unreal Engine 5 - pilots, soldiers, robots, armoured heroes, enemies, NPCs and their gear - on Unreal's own skeleton, so that existing animations work at once. Works on Manny, Quinn and MetaHuman bodies. Covers cloth layers, armour plates, helmets, straps, pouches, held weapons, materials, LODs and performance. Use whenever the user wants a player character, enemy, MetaHuman, outfit, armour set, helmet or a better-looking mannequin, wants characters to match a game's art style, or has a character that is too plain, stiff, clips or loses its animations.
+description: Design and build game characters for Unreal Engine 5, and the arms and weapons players see in first person - soldiers, robots, armoured heroes, enemies, NPCs and their gear - on Unreal's own skeleton, so that existing animations work at once. Works on Manny, Quinn and MetaHuman bodies. Covers cloth layers, armour plates, helmets, straps, pouches, held weapons, first-person view models, materials, LODs and performance. Use whenever the user wants a player character, enemy, MetaHuman, outfit, armour set, helmet or a better-looking mannequin, wants characters to match a game's art style, or has a character that is too plain, stiff, clips or loses its animations.
 ---
 
 # Character builder
 
 Players look at characters more than at anything else, and read them in this order: outline, then movement, then detail. So keep a skeleton that already moves well, get the outline right, and only then add gear.
+
+## Ask first
+
+For a new character: role and personality in one line, armour or cloth or a real face, seen in first person, third person or both, and one hero or one of many. Read `GameBrief.md` and the project before asking, skip what they answer, and ask the rest in one round with ready choices (`ue5-game-brief` explains how). Small or exact requests need no questions.
 
 ## Choose the route
 
@@ -56,6 +60,10 @@ All of these are methods of the kit in `scripts/charkit.py`.
 - Stack two or three thin layers rather than one thick one, and let the suit show between plates.
 - Straps should look as if they hold something.
 - Real bodies are narrower than expected in the lower leg and forearm. Check from the side that plates sit on the limb and don't hover.
+
+## First person: arms and weapon
+
+In an FPS the player's own arms and weapon are on screen all the time, and other players see a different body. Both need setting up, and Unreal 5.9 has special rendering for it: read [references/first-person.md](references/first-person.md) before building anything for a first-person camera.
 
 ## Held weapons
 

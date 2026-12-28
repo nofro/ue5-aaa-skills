@@ -5,11 +5,15 @@
 
 plan.json, in metres, X right, Y up (see assets/example_plan.json):
   name, bounds: [[x,y],...]          outline of the playable area
+  game: "arena"                      type of game, sets the targets: tactical arena movement retro hero large
+                                     extraction | coop story horror (spawns = way in, way out)
+  moves: []                          special moves the player really has: wallrun slide mantle grapple ...
   speed: 6.0                         run speed in m/s
+  vault_h: 1.2, eye_h: 1.6           highest thing jumped over, eye height
   vehicle_width: 0                   width of the largest vehicle or mech; 0 = none
   blocks: [{id, rect:[cx,cy,w,d,yaw] or pts:[[x,y],...], h, kind, doors:[[x,y,width],...]}]
         kind: building | rock | cover | wall. A block with doors can be entered.
-        h under 1.2 m is vaulted over; under 1.6 m it doesn't block sight.
+        h up to vault_h is jumped over; under eye_h it doesn't block sight.
   spawns: [{id, at:[x,y]}]           the first two are the teams
   objectives: [{id, at:[x,y]}]
 
@@ -27,6 +31,10 @@ import zlib
 import numpy as np
 
 CELL = 0.5
+# starting points per type of game: seconds to the first fight, long view (95th percentile) in m, built share, ways through
+GAMES = {"tactical": ((8, 20), (25, 50), (.35, .6), 2), "arena": ((5, 15), (25, 60), (.2, .5), 3), "movement": ((5, 15), (35, 90), (.2, .4), 3),
+         "retro": ((2, 8), (25, 70), (.25, .6), 3), "hero": ((10, 25), (25, 55), (.3, .55), 2), "large": ((15, 45), (80, 250), (.05, .25), 3),
+         "extraction": ((30, 180), (40, 150), (.1, .4), 3), "coop": (None, (20, 60), None, 1), "story": (None, (15, 80), None, 1), "horror": (None, (6, 25), None, 1)}
 FONT = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-", (
     "757 5 5|656 5 6|744 4 7|655 5 6|746 4 7|746 4 4|745 5 7|557 5 5|722 2 7|111 5 7|556 5 5|444 4 7|577 5 5|675 5 5|755 5 7|757 4 4|755 7 1|756 5 5|747 1 7|722 2 2|555 5 7|555 5 2|557 7 5|552 5 5|557 2 2|712 4 7|"
     "755 5 7|262 2 7|717 4 7|717 1 7|557 1 1|747 1 7|747 5 7|711 1 1|757 5 7|757 1 7|007 0 0").replace(" ", "").split("|")))
@@ -115,10 +123,11 @@ def run(plan, out="."):
     W, H = int((hi[0] - lo[0]) / CELL), int((hi[1] - lo[1]) / CELL)
     X, Y = np.meshgrid(lo[0] + (np.arange(W) + .5) * CELL, lo[1] + (np.arange(H) + .5) * CELL)
     play = inside([tuple(p) for p in P["bounds"]], X, Y)
+    vault, eye = P.get("vault_h", 1.2), P.get("eye_h", 1.6)
     height, foot, inner = np.zeros((H, W)), np.zeros((H, W), bool), np.zeros((H, W), bool)
     for b in P["blocks"]:
         m = inside(outline(b), X, Y); h = b.get("h", 4)
-        if h > 1.2:
+        if h > vault:
             foot |= m
         if b.get("doors"):
             core = m.copy()                                   # walls 0.5 m thick, open at the doors
@@ -129,10 +138,16 @@ def run(plan, out="."):
             inner |= core; height[wall] = np.maximum(height[wall], h)
         else:
             height[m] = np.maximum(height[m], h)
-    free = play & (height <= 1.2)
-    see = play & (height < 1.6)
+    free = play & (height <= vault)
+    see = play & (height < eye)
     cell = lambda p: (min(H - 1, max(0, int((p[1] - lo[1]) / CELL))), min(W - 1, max(0, int((p[0] - lo[0]) / CELL))))
     speed, warn, R = P.get("speed", 6.0), [], {}
+    game = P.get("game", "arena")
+    if game not in GAMES:
+        raise SystemExit(f"unknown game type '{game}'; use one of: {', '.join(GAMES)}")
+    contact, view, built, ways = GAMES[game]
+    R["game"], R["moves"] = game, P.get("moves", [])
+    R["targets"] = {"first_contact_s": contact, "sight_p95_m": view, "built_share": built, "ways": ways}
     for k in P["spawns"] + P.get("objectives", []):
         if not free[cell(k["at"])]:
             warn.append(f"{k['id']} is inside a wall or outside the map")
@@ -147,6 +162,8 @@ def run(plan, out="."):
         warn.append("the two spawns are not connected on the ground")
         total = float("nan")
     R["spawn_to_spawn_s"] = round(total / speed, 1) if total == total else None
+    if contact and total == total:
+        R["first_contact_s"] = round(total / speed / 2, 1)
     R["objectives"] = {}
     for o in P.get("objectives", []):
         a, z = float(dA[cell(o["at"])]) / speed, float(dZ[cell(o["at"])]) / speed
@@ -166,8 +183,8 @@ def run(plan, out="."):
                 lanes.append({"at": [round(float(X[ys, xs].mean()), 1), round(float(Y[ys, xs].mean()), 1)],
                               "width_m": round(w, 1), "detour": round(detour, 2)})
     R["lanes"] = sorted(lanes, key=lambda l: l["detour"])
-    if len(lanes) < 3:
-        warn.append(f"only {len(lanes)} way(s) between the teams; aim for 3 or more")
+    if len(lanes) < ways:
+        warn.append(f"only {len(lanes)} way(s) through; aim for {ways} or more")
     # clearance
     clear = spread(np.ones_like(free), list(zip(*np.nonzero(~free))))
     if P.get("vehicle_width"):
@@ -200,7 +217,10 @@ def run(plan, out="."):
                   "longest_m": round(float(seen.max()), 1), "pairs_seen": round(float(v.mean()), 3)}
     a, z = np.array([cell(A["at"])]), np.array([cell(Z["at"])])
     if visible(a, z)[0]:
-        warn.append("the spawns can see each other")
+        warn.append("the spawns can see each other" if contact else "the way out can be seen from the way in")
+    for what, val, aim in (("first fight after (s)", R.get("first_contact_s"), contact), ("long view p95 (m)", R["sight"]["p95_m"], view), ("built share", R["built_share"], built)):
+        if aim and val is not None and not aim[0] <= val <= aim[1]:
+            warn.append(f"{what}: {val}, usual for '{game}' is {aim[0]} to {aim[1]}")
     score = (np.bincount(i, v, len(pts)) + np.bincount(j, v, len(pts))) / (len(pts) - 1)
     for k, c in ((A, a), (Z, z)):
         s = visible(pts, np.repeat(c, len(pts), 0)).mean()
@@ -217,7 +237,7 @@ def run(plan, out="."):
     for b in P["blocks"]:
         m = inside(outline(b), X, Y)
         if b.get("doors"):
-            m &= height > 1.2
+            m &= height > vault
         c = np.array(col.get(b.get("kind", "building"), (176, 182, 188)), float)
         img[m & play] = c * (0.62 + 0.38 * min(1, b.get("h", 4) / 14))
     def path(d, end):                                              # shortest walk, for the drawing

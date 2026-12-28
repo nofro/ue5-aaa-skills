@@ -56,7 +56,8 @@ b = Builder("SM_Bollard", 12, .008)
 b.lathe([(0, 0), (.09, 0), (.09, .03), (.062, .035), (.062, .72), (.05, .725), (.05, .84), (.068, .845), (.068, .9), (0, .91)], "Metal", 28); b.lathe([(.0505, .735), (.056, .737), (.056, .83), (.0505, .833)], "Glow", 28); done(b, .2)
 KIT["SM_CourtFloor"] = (nature.ground("SM_CourtFloor", 24, 18, None, 1.0, "Pavers"), 0, "none")
 KIT["SM_Boulder"] = (nature.rock("SM_Boulder", (1.3, 1.0, .7), 14, .25, 14, 6, "Rock_Rough"), .3, "hull")
-KIT["SM_CourtTree"] = (nature.gnarled("SM_CourtTree", 4.6, 5, "Bark_Pine", "Leaf", .9, 1.0, .07), 0, "none")
+KIT["SM_CourtTree"] = (nature.gnarled("SM_CourtTree", 4.6, 5, "Bark_Pine", "Leaf", .9, 1.0, .07), 0, "auto")
+bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.2, depth=2.6, location=(0, 0, 1.3)); bpy.context.object.name = "UCX_SM_CourtTree_01"      # walk into the trunk, not the leaves
 KIT["SM_CourtGrass"] = (nature.grass("SM_CourtGrass", 1.0, 1500, (.12, .38), 3, "Grass"), 0, "none")
 for n, (o, ao, col) in KIT.items():
     if ao: F["bake_ao"]([o], ao, 32)

@@ -4,7 +4,7 @@
 
 # UE5 AAA skills for Claude
 
-**Eight skills that teach Claude Code to build game worlds, characters and models with Unreal Engine 5 and Blender, and to keep them running fast.**
+**Ten skills that teach Claude Code to build first-person shooters and other games with Unreal Engine 5 and Blender: worlds, characters and models that look good and run fast.**
 
 ![Unreal Engine 5.9](https://img.shields.io/badge/Unreal_Engine-5.9-264f45?logo=unrealengine&logoColor=white)
 ![Blender 5.2](https://img.shields.io/badge/Blender-5.2-e87d0d?logo=blender&logoColor=white)
@@ -37,7 +37,8 @@ The picture above is **one level with two style files**. A style file sets the m
 
 | Skill | What it does |
 |:--|:--|
-| 🗺️ **`ue5-map-layout`** | Plans a map from above, checks sight lines, cover and routes, then builds a greybox |
+| 💬 **`ue5-game-brief`** | Asks a few questions with ready choices before anything is built, and remembers the answers |
+| 🗺️ **`ue5-map-layout`** | Plans a map from above for your type of game, checks sight lines, cover and routes, then builds a greybox |
 | 🏜️ **`ue5-world-builder`** | Turns reference pictures into a whole level in one consistent style |
 | ⚙️ **`ue5-hero-modeling`** | Models machines, buildings, props, rocks and trees in Blender with real bevels and wear |
 | 🪖 **`ue5-character-builder`** | Builds armoured characters on Unreal's own skeleton, MetaHuman bodies included |
@@ -45,6 +46,13 @@ The picture above is **one level with two style files**. A style file sets the m
 | 💡 **`ue5-aaa-lookdev`** | Materials, lighting, fog and mood |
 | 📦 **`ue5-blender-pipeline`** | Cleans, checks, exports and imports assets, and catches z-fighting |
 | ⏱️ **`ue5-render-optimizer`** | Measures frame time, finds what is slow and fixes it |
+| ✨ **`ue5-polish-pass`** | Finds the small faults that look unfinished, fixes the worst first and shows before and after |
+
+## Made for your game
+
+Claude reads your project first, then asks what is still open: which place, how it should play, how big, may it download textures. Maps are built for the moves your player really has. Wall-running, grapples or vehicles shape a map only if your game has them; otherwise every route works on foot.
+
+There are targets for ten types of game: tactical, arena, movement, retro, hero, large scale, extraction, co-op, story and horror.
 
 ## Samples
 
@@ -81,6 +89,8 @@ You need Windows, [Claude Code](https://code.claude.com), Unreal Engine 5.9, Ble
 
 > Plan a small three-lane map for 4 against 4, then build it as a greybox.
 
+> Do a polish pass on this map and show me before and after.
+
 > Make my level look like these pictures, and keep it at 60 FPS.
 
 ## Speed
@@ -98,6 +108,7 @@ A slower card needs more time. Measure on the weakest one you want to support; `
 
 ## Not tested yet
 
+- The question and polish skills in a full project from start to finish. Their scripts are tested
 - Graphics cards other than the RTX 5080, and a packaged game
 - A full match with gameplay, effects and network play
 - MetaHuman skin, hair and face rig. Body shape and armour work

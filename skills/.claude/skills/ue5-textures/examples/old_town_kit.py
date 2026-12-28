@@ -109,7 +109,9 @@ for i in range(9):                                                      # fill b
     x = -1.2 + i * .3; q = z + math.sqrt(max((r + .3) ** 2 - x * x, 0)); b.box((x, 0, (q + 3.34) / 2), (.302, t - .1, max(3.34 - q, .02)), STONE, .001)
 for s in (-1, 1):
     for i in range(4): b.box((s * (r + .2), 0, .22 + i * .437), (.44 + .1 * (i % 2), t + .1, .425), STONE, .02)
-b.box((0, 0, 4.26), (6.7, t + .16, .13), STONE, .02); done(b, .3, "none", .16)
+b.box((0, 0, 4.26), (6.7, t + .16, .13), STONE, .02); done(b, .3, "auto", .16)
+for i, (x, w, z0) in enumerate(((-(r + 3.35) / 2, 3.35 - r, 0), ((r + 3.35) / 2, 3.35 - r, 0), (0, 2 * r, z + r))):      # walk through the opening, not the stone
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(x, 0, (z0 + 4.3) / 2), scale=(w, t, 4.3 - z0)); bpy.context.object.name = f"UCX_SM_Arch_{i + 1:02d}"
 # --- street furniture
 b = Builder("SM_Lantern", 10, .004)
 b.pipe([(0, 0, 0), (0, -.32, .06), (0, -.55, .02), (0, -.55, -.1)], .014, "Metal", .08); b.box((0, .0, -.02), (.09, .03, .3), "Metal", .004)
@@ -129,7 +131,8 @@ for x in (-.36, .36):
 done(b, .3)
 b = Builder("SM_Pot", 13, .006); b.lathe([(0, 0), (.17, 0), (.25, .3), (.28, .31), (.28, .38), (.24, .38), (.23, .33), (0, .33)], "Roof_Clay", 28); done(b, .3)
 KIT["SM_Shrub"] = (nature.gnarled("SM_Shrub", .9, 3, WOOD, "Leaf", 1.0, 1.0, .05), 0, "none")
-KIT["SM_TownTree"] = (nature.gnarled("SM_TownTree", 6.5, 8, WOOD, "Leaf", 1.0, 1.0, .08), 0, "none")
+KIT["SM_TownTree"] = (nature.gnarled("SM_TownTree", 6.5, 8, WOOD, "Leaf", 1.0, 1.0, .08), 0, "auto")
+bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.24, depth=2.6, location=(0, 0, 1.3)); bpy.context.object.name = "UCX_SM_TownTree_01"      # walk into the trunk, not the leaves
 KIT["SM_TownGrass"] = (nature.grass("SM_TownGrass", 1.0, 900, (.12, .34), 3, "Grass"), 0, "none")
 KIT["SM_Street"] = (nature.ground("SM_Street", 26, 44, None, 1.0, "Cobbles"), 0, "none")
 for n, (o, ao, col) in KIT.items():

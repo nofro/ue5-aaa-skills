@@ -3,13 +3,14 @@
   import runpy
   runpy.run_path(r"<skill>/examples/example_level.py", {"CFG": {
       "LEVEL": "/Game/Maps/L_Relay", "MESHES": "/Game/Relay", "EXPORTS": r"D:/Game/Exports",
-      "STYLE": r"<skill>/assets/style_scifi_industrial.json"}})["result"]
+      "STYLE": r"<skill>/assets/style_scifi_industrial.json",
+      "FIXES": r"<skills>/ue5-polish-pass/scripts/ue_fix.py"}})["result"]      FIXES gives the kit its collision
 
 It EMPTIES the level it is given before building, so only ever point it at a level made for it.
 CAM = hero | deck | port | lane | back | high picks the camera that is live when the level is played.
 Coordinates are metres with Y as in Blender; V() converts. Light values come from the style file.
 """
-import json, math, random
+import json, math, random, runpy
 import unreal
 D=dict(CAM="hero",CHARACTER=None,WEAPON=None,CROWD=0,ANIMS="/Game/Characters/Mannequins/Anims/Rifle/",GUNR=(0,0,90),GUNL=(0,5,3.5))
 D.update(json.load(open(CFG["STYLE"],encoding="utf-8"))["light"]); D.update(CFG); globals().update(D)
@@ -18,9 +19,15 @@ LES=unreal.get_editor_subsystem(unreal.LevelEditorSubsystem); EAS=unreal.get_edi
 P=LEVEL
 if EAL.does_asset_exist(P):
     if not LES.load_level(P): raise RuntimeError('could not open '+P)
-    EAS.destroy_actors([a for a in EAS.get_all_level_actors() if not isinstance(a,(unreal.WorldSettings,unreal.Brush))])
+    EAS.destroy_actors([a for a in EAS.get_all_level_actors() if type(a) not in (unreal.WorldSettings,unreal.Brush)])      # volumes are brushes too and must go
 else: LES.new_level(P)
 Vv=unreal.Vector
+# collision: solid things use their triangles, pines and trees get a trunk, small and soft things none
+FIX=runpy.run_path(FIXES) if (FIXES:=CFG.get("FIXES")) else None
+if FIX:
+    kit=[p.split(".")[0] for p in EAL.list_assets(MESHES,recursive=False) if p.split("/")[-1].startswith("SM_")]; soft=("Grass","Debris","Cable","Text","Rifle","Weeds")
+    kit=[p for p in kit if isinstance(unreal.load_asset(p),unreal.StaticMesh)]; tree=[p for p in kit if "Pine" in p or "Tree" in p]
+    FIX["trunk"](tree,radius=28,height=300,go=True); FIX["solid"]([p for p in kit if p not in tree and not any(w in p for w in soft) and not unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem).get_simple_collision_count(unreal.load_asset(p))+unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem).get_convex_collision_count(unreal.load_asset(p))],go=True)
 def hz(x,y): return H.get("%.1f,%.1f"%(round(x*2)/2,round(y*2)/2),0.0)
 def V(x,y,z): return Vv(x*100,-y*100,z*100)
 def put(n,x,y,z=0,yaw=0,s=1,roll=0,pitch=0,shadow=True):

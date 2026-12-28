@@ -7,6 +7,10 @@ description: Find, make, import and check PBR textures for Unreal Engine 5 - loo
 
 Pick textures for the scene in front of you. The sample pack shows the layout and is a starting stock, not the answer to every wall.
 
+## Ask first
+
+For a new set: the place and its age, clean or worn, and whether files may be downloaded (site, number, size). Read `GameBrief.md` and the project before asking, skip what they answer, and ask the rest in one round with ready choices (`ue5-game-brief` explains how). Small or exact requests need no questions.
+
 ## Workflow
 
 1. **List the surfaces** the scene needs, one line each: what it is, its age, its colour, how close the player gets. Take them from the user's references. Five to ten good surfaces carry a whole map; more looks messy and costs memory.
