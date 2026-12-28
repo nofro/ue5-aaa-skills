@@ -36,7 +36,7 @@ A short prompt leaves most decisions open. Guess them and the user gets a finish
 | What kind of game is it? (offer the nearest types from [references/game-types.md](references/game-types.md)) | Map size, sight lines, speed, detail, frame budget |
 | How do players move? (walk, crouch and jump / with sprint, slide and climbing / with wall-runs, grapples or double jumps / with vehicles) | Heights, gaps, widths. Read it from the character if there is one. **Never assume a special move:** without a sign of it, maps are built for walking |
 | Who plays together? (alone, co-op, small teams, large teams) | Spawns, lanes, sight lines, budget for characters |
-| What should it look like? (two or three references, or directions you propose) | Style file, light, textures |
+| What should it look like? (two or three references, or directions you propose: realistic, stylised, or built from cubes) | Style file, light, textures. Cubes: `ue5-voxel-style` has its own questions |
 | Weakest graphics card and frame rate? | Every budget |
 | Will it be sold? | Which asset licences fit |
 

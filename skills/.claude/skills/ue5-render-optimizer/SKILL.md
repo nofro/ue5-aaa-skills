@@ -67,6 +67,8 @@ python scripts/compare_perf.py before.perf.json after.perf.json --budget 8.3
 - **Render thread is highest, with GPU time well below it:** (if they are close, the render thread is only waiting for the GPU) too many separate objects or draw calls. Use Nanite, instancing, or merge small props. Fewer shadow-casting lights help too.
 - **Average is fine but p99 is bad:** it hitches. Look at shader compilation (`r.PSOPrecaching`), streaming, spawning and garbage collection.
 
+**Say at which resolution the frame was really drawn.** With `r.ScreenPercentage 0`, Unreal's default, a 1440p window is drawn at about 1600 x 900 and scaled up by TSR. The voxel village took 4.9 ms that way and 8.0 ms at `r.ScreenPercentage 100`.
+
 Quick test for GPU limits: drop `r.ScreenPercentage` to 50. If the frame time barely changes, resolution isn't the problem.
 
 ## 4. Fix the slowest pass

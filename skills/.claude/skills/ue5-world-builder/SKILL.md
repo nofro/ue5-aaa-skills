@@ -5,6 +5,8 @@ description: Turn reference images, a described mood or a favourite game's look 
 
 # World builder
 
+For a world made of cubes (Cube World, Minecraft-like, voxel art) use `ue5-voxel-style` instead.
+
 A strong game world is a small number of decisions repeated without exceptions. Write the decisions down in one **style file**, build everything against it, and measure the frame rate at every stage so that beauty never has to be taken out later.
 
 ## Ask first

@@ -4,7 +4,7 @@
 
 # UE5 AAA skills for Claude
 
-**Ten skills that teach Claude Code to build first-person shooters and other games with Unreal Engine 5 and Blender: worlds, characters and models that look good and run fast.**
+**Eleven skills that teach Claude Code to build first-person shooters and other games with Unreal Engine 5 and Blender: worlds, characters and models that look good and run fast.**
 
 ![Unreal Engine 5.9](https://img.shields.io/badge/Unreal_Engine-5.9-264f45?logo=unrealengine&logoColor=white)
 ![Blender 5.2](https://img.shields.io/badge/Blender-5.2-e87d0d?logo=blender&logoColor=white)
@@ -42,6 +42,7 @@ The picture above is **one level with two style files**. A style file sets the m
 | 🏜️ **`ue5-world-builder`** | Turns reference pictures into a whole level in one consistent style |
 | ⚙️ **`ue5-hero-modeling`** | Models machines, buildings, props, rocks and trees in Blender with real bevels and wear |
 | 🪖 **`ue5-character-builder`** | Builds armoured characters on Unreal's own skeleton, MetaHuman bodies included |
+| 🟩 **`ue5-voxel-style`** | Builds colourful voxel worlds, props and animated characters from cubes, modern or classic |
 | 🧱 **`ue5-textures`** | Finds free textures that fit the scene, or makes them |
 | 💡 **`ue5-aaa-lookdev`** | Materials, lighting, fog and mood |
 | 📦 **`ue5-blender-pipeline`** | Cleans, checks, exports and imports assets, and catches z-fighting |
@@ -75,6 +76,23 @@ There are targets for ten types of game: tactical, arena, movement, retro, hero,
 </tr>
 </table>
 
+### Voxel worlds
+
+<img src="images/voxel_autumn.jpg" alt="Voxel village square in autumn at golden hour with three heroes made of cubes">
+
+Villages, landscapes, 61 props and eight animated characters, all built from cubes by script. Another seed gives another world.
+
+<table>
+<tr>
+<td width="50%"><img src="images/voxel_meadow.jpg" alt="Voxel village in a green valley, seen from above"><br><b>Meadow</b></td>
+<td width="50%"><img src="images/voxel_snow.jpg" alt="Voxel village in the snow"><br><b>Snow</b></td>
+</tr>
+<tr>
+<td><img src="images/voxel_canyon.jpg" alt="Voxel village in a sandy canyon by the sea"><br><b>Canyon</b></td>
+<td><img src="images/voxel_night.jpg" alt="Voxel village at night with lit lanterns"><br><b>Night</b></td>
+</tr>
+</table>
+
 More in [`samples`](samples), including the pump room's Blender file.
 
 ## Install
@@ -95,7 +113,7 @@ You need Windows, [Claude Code](https://code.claude.com), Unreal Engine 5.9, Ble
 
 ## Speed
 
-GPU time on an RTX 5080 at 1440p, Epic settings, capped at 120 FPS (a budget of 8.3 ms):
+GPU time on an RTX 5080 at 1440p, Epic settings (120 FPS leaves 8.3 ms):
 
 | Scene | GPU time |
 |---|---|
@@ -103,11 +121,14 @@ GPU time on an RTX 5080 at 1440p, Epic settings, capped at 120 FPS (a budget of 
 | Old-town alley | 3.7 to 4.5 ms |
 | Alley with three armoured characters | 5.2 ms |
 | Forest of 3,000 trees | about 6 ms |
+| Voxel village and valley, modern look | 4.9 to 5.3 ms |
+| The same, classic look | 3.7 ms |
 
-A slower card needs more time. Measure on the weakest one you want to support; `ue5-render-optimizer` shows how.
+These use Unreal's default upscaling (TSR): a 1440p picture is drawn at about 1600 x 900. At full 1440p the voxel village takes 8.0 to 8.3 ms, 6.0 ms in the classic look; the other scenes weren't measured that way. A slower card needs more time. Measure on the weakest one you want to support; `ue5-render-optimizer` shows how.
 
 ## Not tested yet
 
+- Walking through the voxel worlds as a player. Endless worlds and digging are only planned, not built
 - The question and polish skills in a full project from start to finish. Their scripts are tested
 - Graphics cards other than the RTX 5080, and a packaged game
 - A full match with gameplay, effects and network play

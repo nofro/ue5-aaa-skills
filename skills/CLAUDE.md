@@ -17,6 +17,7 @@
 | Ask what is still open before building anything new | `ue5-game-brief` |
 | Plan, measure or greybox a map | `ue5-map-layout` |
 | Build a world or restyle one from references | `ue5-world-builder` |
+| A game made of cubes: voxel worlds, props and characters | `ue5-voxel-style` (takes the place of modeling, textures and lookdev) |
 | Model machines, buildings, props, rocks, plants | `ue5-hero-modeling` |
 | See what the user owns, or find free assets and tools | `ue5-world-builder`, `references/library-and-tools.md` |
 | Find, make or import textures; a photo of a surface | `ue5-textures` |
